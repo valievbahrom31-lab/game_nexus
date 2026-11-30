@@ -1,59 +1,67 @@
-# MyApp
+# Game Nexus
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Веб-сайт о играх с каталогом оружия. Учебный проект: фронтенд на Angular, бэкенд на FastAPI.
 
-## Development server
+## Возможности
 
-To start a local development server, run:
+- Каталог оружия с карточками и страницей с подробностями
+- Поиск по названию
+- Страница игроков
+- Игровые режимы
+- Статистика
+
+## Технологии
+
+- **Фронтенд:** Angular, TypeScript, CSS
+- **Бэкенд:** Python, FastAPI, SQLAlchemy
+- **База данных:** SQLite
+
+## Структура проекта
+
+```
+Game Nexus/
+├── frontend/   # Angular-приложение
+├── backend/    # FastAPI-сервер и база данных
+└── README.md
+```
+## Запуск
+
+Нужны Node.js, Angular CLI и Python 3.
+
+### Бэкенд
 
 ```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+python -m uvicorn main:app --reload
+```
+
+Сервер: http://127.0.0.1:8000, документация API: http://127.0.0.1:8000/docs
+
+### Фронтенд
+
+```bash
+cd frontend
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Приложение: http://localhost:4200
 
-## Code scaffolding
+Бэкенд нужно запустить раньше или параллельно с фронтендом.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## API
 
-```bash
-ng generate component component-name
-```
+| Метод | Путь | Описание |
+|-------|------|----------|
+| GET | `/` | Проверка, что API работает |
+| GET | `/api/weapons` | Список всего оружия |
+| GET | `/api/weapons/{id}` | Оружие по id (404, если нет) |
+| POST | `/api/weapons` | Добавить оружие (принимает список) |
+| PATCH | `/api/weapons/{id}` | Частично обновить оружие |
+| DELETE | `/api/weapons/{id}` | Удалить оружие |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Интерактивная документация: http://127.0.0.1:8000/docs
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
